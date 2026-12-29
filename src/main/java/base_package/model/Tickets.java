@@ -1,4 +1,4 @@
-package model;
+package base_package.model;
 
 import jakarta.persistence.*;
 
@@ -21,7 +21,6 @@ public class Tickets {
     @Column(nullable = false)
     private boolean active = true;
 
-
     public Tickets(){}
     public Tickets(Visitor visitor, UUID qrKod, boolean active) {
         this.visitor = visitor;
@@ -43,6 +42,22 @@ public class Tickets {
 
     public boolean isActive() {
         return active;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setVisitor(Visitor visitor) {
+        this.visitor = visitor;
+    }
+
+    public void setQrKod(UUID qrKod) {
+        this.qrKod = qrKod;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
     }
 }
 

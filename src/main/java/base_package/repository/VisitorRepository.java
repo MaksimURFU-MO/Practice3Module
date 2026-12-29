@@ -1,8 +1,7 @@
-package repository;
+package base_package.repository;
 
-import model.Visitor;
+import base_package.model.Visitor;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface VisitorRepository extends JpaRepository<Visitor, Long> {
-
 }

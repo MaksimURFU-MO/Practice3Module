@@ -1,4 +1,4 @@
-package model;
+package base_package.model;
 
 import jakarta.persistence.*;
 
@@ -16,8 +16,8 @@ public class Visitor {
     @Column(nullable = false)
     private int age;
 
-    @OneToMany(mappedBy = "visitor", fetch = FetchType.LAZY)
-    private List<Tickets> tickets = new ArrayList<>();
+    @OneToMany(mappedBy = "visitor", fetch = FetchType.LAZY,cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Tickets> ticketsArray = new ArrayList<>();
 
     public Visitor(){}
     public Visitor(String name, int age) {
@@ -36,6 +36,8 @@ public class Visitor {
     public int getAge() {
         return age;
     }
+
+    public List<Tickets> getTicketsArray() { return ticketsArray; }
 
     public void setId(Long id) {
         this.id = id;

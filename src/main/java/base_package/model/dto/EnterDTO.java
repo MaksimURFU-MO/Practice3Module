@@ -1,4 +1,4 @@
-package model;
+package base_package.model.dto;
 
 import java.util.UUID;
 
