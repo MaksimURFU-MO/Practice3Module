@@ -2,7 +2,7 @@ package base_package.model.dto;
 
 import java.util.UUID;
 
-public record TicketDTO(
+public record TicketResponseDTO(
         Long id,
         UUID qrKod,
         boolean active,

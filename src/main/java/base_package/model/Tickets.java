@@ -1,10 +1,23 @@
 package base_package.model;
 
-import jakarta.persistence.*;
-
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Column;
+import jakarta.persistence.FetchType;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import java.util.Objects;
 import java.util.UUID;
 
 @Entity
+@Getter
+@Setter
+@NoArgsConstructor
 public class Tickets {
 
     @Id
@@ -21,43 +34,23 @@ public class Tickets {
     @Column(nullable = false)
     private boolean active = true;
 
-    public Tickets(){}
     public Tickets(Visitor visitor, UUID qrKod, boolean active) {
         this.visitor = visitor;
         this.qrKod = qrKod;
         this.active = active;
     }
 
-    public Long getId() {
-        return id;
+    @Override
+    public boolean equals(Object o){
+        if(this == o) return true;
+        if(o == null || !(o instanceof Tickets)) return false;
+        Tickets t = (Tickets) o;
+        return Objects.equals(qrKod, t.qrKod);
     }
 
-    public Visitor getVisitor() {
-        return visitor;
-    }
-
-    public UUID getQrKod() {
-        return qrKod;
-    }
-
-    public boolean isActive() {
-        return active;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public void setVisitor(Visitor visitor) {
-        this.visitor = visitor;
-    }
-
-    public void setQrKod(UUID qrKod) {
-        this.qrKod = qrKod;
-    }
-
-    public void setActive(boolean active) {
-        this.active = active;
+    @Override
+    public int hashCode(){
+        return Objects.hash(qrKod);
     }
 }
 

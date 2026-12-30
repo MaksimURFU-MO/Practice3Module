@@ -4,64 +4,50 @@ import base_package.service.exception.VisitorNotFoundException;
 import jakarta.transaction.Transactional;
 import base_package.model.Visitor;
 import base_package.model.dto.VisitorCreateDTO;
-import base_package.model.dto.VisitorDTO;
+import base_package.model.dto.VisitorResponseDTO;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import base_package.repository.VisitorRepository;
+import org.springframework.data.domain.Pageable;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
 
+@RequiredArgsConstructor
 @Service
 public class VisitorService {
     public final VisitorRepository vRepository;
 
-    public VisitorService(VisitorRepository repository){
-        this.vRepository = repository;
-    }
-
-    public VisitorDTO getById(Long id) {
-        Optional<Visitor> opt = vRepository.findById(id);
-        if (opt.isEmpty()) {
-            throw new VisitorNotFoundException("Пользователь не найден");
-        }
-        Visitor v = opt.get();
+    public VisitorResponseDTO getById(Long id) {
+        Visitor v = vRepository.findById(id).orElseThrow(() ->
+                new VisitorNotFoundException("Пользователь не найден"));
         return VisitorMapper.toDto(v);
     }
-    public List<VisitorDTO> findAll(){
-        List<Visitor> visitorList = vRepository.findAll();
-        List<VisitorDTO> visitorDtoList = new ArrayList<>();
-        for(Visitor visitor : visitorList){
-            visitorDtoList.add(VisitorMapper.toDto(visitor));
-        }
-        return visitorDtoList;
+    public Page<VisitorResponseDTO> findAll(Pageable pageable) {
+        return vRepository.findAll(pageable).map(VisitorMapper::toDto);
     }
 
     @Transactional
-    public VisitorDTO createVisitor(VisitorCreateDTO dto){
+    public VisitorResponseDTO createVisitor(VisitorCreateDTO dto){
         Visitor newVisitor = VisitorMapper.toEntity(dto);
         Visitor saved = vRepository.save(newVisitor);
         return VisitorMapper.toDto(saved);
     }
 
     @Transactional
-    public VisitorDTO updateVisitor(Long id, VisitorCreateDTO dto){
-        Optional<Visitor> optVisitor = vRepository.findById(id);
-        if(optVisitor.isEmpty()){
-            throw new VisitorNotFoundException("Пользователь не найден");
-        }
-        Visitor visitor = optVisitor.get();
+    public VisitorResponseDTO updateVisitor(Long id, VisitorCreateDTO dto){
+        Visitor visitor = vRepository.findById(id).orElseThrow(() ->
+                new VisitorNotFoundException("Пользователь не найден"));
         visitor.setName(dto.name());
         visitor.setAge(dto.age());
-        Visitor updated = vRepository.save(visitor);
-        return VisitorMapper.toDto(updated);
+        return VisitorMapper.toDto(visitor);
     }
 
     @Transactional
-    public void deleteVisitor(Long id) {
+    public int deleteVisitor(Long id) {
         if (!vRepository.existsById(id)) {
             throw new VisitorNotFoundException("Пользователь не найден");
         }
         vRepository.deleteById(id);
+        return 1;
     }
 }
