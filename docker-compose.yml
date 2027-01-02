@@ -1,0 +1,17 @@
+version: '3.1'
+
+volumes:
+  pg_demo:
+
+services:
+  demo_db:
+    image: postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres1
+      POSTGRES_PASSWORD: postgres1
+      POSTGRES_DB: demo_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_demo:/var/lib/postgresql
